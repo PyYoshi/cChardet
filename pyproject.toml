@@ -75,7 +75,7 @@ test-command = "python tools/wheel_smoke.py"
 test-sources = ["tools/wheel_smoke.py"]
 
 [[tool.cibuildwheel.overrides]]
-select = "*-musllinux_*"
+select = "*-musllinux_* *-manylinux_riscv64"
 test-requires = ["pytest>=9.2.0", "chardet>=7.7.0"]
 test-sources = ["pyproject.toml", "tools/wheel_smoke.py", "tests", "benchmarks", "src/ext/uchardet/test"]
 test-command = "python tools/wheel_smoke.py && python -m pytest -p no:cacheprovider tests"
