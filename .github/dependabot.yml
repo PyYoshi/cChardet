@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Keeps the workflows' actions current, setup-uv in particular: the uv it
+  # bundles as `latest-known` decides which CPython pre-release the test
+  # matrix gets.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
