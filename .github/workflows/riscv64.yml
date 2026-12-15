@@ -39,6 +39,6 @@ jobs:
           platforms: riscv64
 
       # The full test suite runs through the riscv64 override in pyproject.toml.
-      - uses: pypa/cibuildwheel@v4.3.5
+      - uses: pypa/cibuildwheel@v4.4.0
         with:
           only: cp315-manylinux_riscv64
