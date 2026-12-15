@@ -1,5 +1,14 @@
 # CHANGES
 
+## 2.5.0 (2026-12-15)
+
+- Publish musllinux wheels for x86-64 and aarch64 Linux (for example Alpine),
+  covering the same CPython versions as the manylinux wheels, and run the full
+  test suite on them
+- Test CPython 3.16 pre-releases, including the free-threaded build, on Linux,
+  macOS, and Windows. No 3.16 wheels are published yet
+- Run the full test suite on CPython 3.15 riscv64 under QEMU emulation
+
 ## 2.4.1 (2026-11-14)
 
 - Fix crashes when one `UniversalDetector` is used from several threads at
