@@ -110,6 +110,10 @@ dev = [
     { name = "setuptools" },
     { name = "twine" },
 ]
+test = [
+    { name = "chardet" },
+    { name = "pytest" },
+]
 
 [package.metadata]
 
@@ -125,6 +129,10 @@ dev = [
     { name = "ruff", specifier = ">=0.17.5" },
     { name = "setuptools", specifier = ">=84.2.1" },
     { name = "twine", specifier = ">=7.0.0" },
+]
+test = [
+    { name = "chardet", specifier = ">=7.7.0" },
+    { name = "pytest", specifier = ">=9.2.0" },
 ]
 
 [[package]]

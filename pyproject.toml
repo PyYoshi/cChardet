@@ -31,14 +31,19 @@ cchardetect = "cchardet.cli.cchardetect:main"
 version = { attr = "cchardet.__version__" }
 
 [dependency-groups]
-dev = [
-    "build>=1.6.1",
+# Only what the test suite imports. CI installs just this group on CPython
+# pre-releases, where the C extensions among the dev tools may not build yet.
+test = [
     "chardet>=7.7.0",
+    "pytest>=9.2.0",
+]
+dev = [
+    { include-group = "test" },
+    "build>=1.6.1",
     "charset-normalizer>=3.5.2",
     "cython>=3.3.1,<3.4",
     "mypy>=2.4.1",
     "pyperf>=2.11.0",
-    "pytest>=9.2.0",
     "ruff>=0.17.5",
     "setuptools>=84.2.1",
     "twine>=7.0.0",
