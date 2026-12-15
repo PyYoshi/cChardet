@@ -43,7 +43,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-26.04, ubuntu-26.04-arm, windows-2025, windows-11-arm, macos-26]
-        python-version: ["3.11", "3.12", "3.13", "3.14", "3.14t", "3.15", "3.15t"]
+        # 3.16 resolves to the newest CPython pre-release (alpha, beta, RC) until
+        # 3.16.0 is out. Its jobs are not required checks, so an upstream break does
+        # not block merging.
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.14t", "3.15", "3.15t", "3.16", "3.16t"]
 
     steps:
       - uses: actions/checkout@v7
@@ -56,7 +59,16 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install locked dependencies
-        run: uv sync --locked
+        shell: bash
+        run: |
+          # On a CPython pre-release, install only the test group: C extensions
+          # among the dev tools (cffi, pulled in by twine) may not build there yet.
+          # The check exits 0 only on a pre-release.
+          if uv run --no-project python -c 'import sys; sys.exit(sys.version_info.releaselevel == "final")'; then
+            uv sync --locked --no-default-groups --group test
+          else
+            uv sync --locked
+          fi
 
       - name: Check interpreter architecture
         shell: bash
@@ -81,8 +93,10 @@ jobs:
         if: matrix.os == 'ubuntu-26.04' && matrix.python-version == '3.15'
         run: uv run mypy
 
+      # --no-sync keeps the environment installed above; a plain `uv run` would
+      # sync the whole dev group back in on a pre-release.
       - name: Test
-        run: uv run pytest
+        run: uv run --no-sync pytest
 
   package:
     name: Verify distributions
