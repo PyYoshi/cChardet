@@ -10,3 +10,15 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
+
+  # Updates uv.lock only, as the security updates already do. Version ranges in
+  # pyproject.toml, such as the Cython cap shared with [build-system], stay
+  # manual. Minor and patch bumps share one PR; a major bump gets its own.
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    versioning-strategy: lockfile-only
+    groups:
+      uv-minor-and-patch:
+        update-types: [minor, patch]
