@@ -93,8 +93,10 @@ jobs:
         if: matrix.os == 'ubuntu-26.04' && matrix.python-version == '3.15'
         run: uv run mypy
 
+      # --no-sync keeps the environment installed above; a plain `uv run` would
+      # sync the whole dev group back in on a pre-release.
       - name: Test
-        run: uv run pytest
+        run: uv run --no-sync pytest
 
   package:
     name: Verify distributions
