@@ -44,18 +44,47 @@ jobs:
 
   build-wheels:
     name: Wheels / ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.runner || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-26.04, ubuntu-26.04-arm, windows-2025, windows-11-arm, macos-26]
+        include:
+          - os: riscv64-cp311
+            runner: ubuntu-26.04
+            only: cp311-manylinux_riscv64
+          - os: riscv64-cp312
+            runner: ubuntu-26.04
+            only: cp312-manylinux_riscv64
+          - os: riscv64-cp313
+            runner: ubuntu-26.04
+            only: cp313-manylinux_riscv64
+          - os: riscv64-cp314
+            runner: ubuntu-26.04
+            only: cp314-manylinux_riscv64
+          - os: riscv64-cp314t
+            runner: ubuntu-26.04
+            only: cp314t-manylinux_riscv64
+          - os: riscv64-cp315
+            runner: ubuntu-26.04
+            only: cp315-manylinux_riscv64
+          - os: riscv64-cp315t
+            runner: ubuntu-26.04
+            only: cp315t-manylinux_riscv64
 
     steps:
       - uses: actions/checkout@v7
         with:
           submodules: recursive
 
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        if: startsWith(matrix.os, 'riscv64-')
+        with:
+          platforms: riscv64
+
       - uses: pypa/cibuildwheel@v4.4.0
+        with:
+          only: ${{ matrix.only }}
 
       - uses: actions/upload-artifact@v7
         with:
