@@ -247,6 +247,6 @@ See **COPYING** file.
 ## Support Platforms
 
 - Windows x86, x86_64, ARM64
-- Linux x86_64, aarch64
+- Linux x86_64, aarch64, riscv64
 - Linux musl (e.g. Alpine) x86_64, aarch64
 - macOS x86_64, arm64
